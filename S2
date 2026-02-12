@@ -1,0 +1,103 @@
+#include <iostream>
+#include <list>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int cantidad;
+
+    // Solicitar cantidad de personas
+    do {
+        cout << "Ingrese la cantidad de personas: ";
+        cin >> cantidad;
+
+        if (cin.fail() || cantidad < 1) {
+            cout << "Valor invalido. Debe ser un numero mayor o igual a 1.\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+
+    } while (cin.fail() || cantidad < 1);
+
+    list<string> nombres;
+    list<int> edades;
+
+    // Solicitar datos de cada persona
+    for (int i = 0; i < cantidad; i++) {
+        string nombre;
+        int edad;
+
+        cout << "\nPersona #" << i + 1 << endl;
+
+        cout << "Nombre: ";
+        cin.ignore();
+        getline(cin, nombre);
+
+        // Validar edad
+        do {
+            cout << "Edad: ";
+            cin >> edad;
+
+            if (cin.fail() || edad < 0) {
+                cout << "Edad invalida. Intente nuevamente.\n";
+                cin.clear();
+                cin.ignore(1000, '\n');
+            }
+
+        } while (cin.fail() || edad < 0);
+
+        nombres.push_back(nombre);
+        edades.push_back(edad);
+    }
+
+    // Caso especial: solo una persona
+    if (cantidad == 1) {
+        cout << "\n--- Resultado ---\n";
+        cout << "Nombre: " << nombres.front() << endl;
+
+        if (edades.front() >= 18)
+            cout << "Es mayor de edad.\n";
+        else
+            cout << "Es menor de edad.\n";
+    }
+    else {
+        cout << "\n--- Lista General ---\n";
+
+        auto itNombre = nombres.begin();
+        auto itEdad = edades.begin();
+
+        for (; itNombre != nombres.end(); ++itNombre, ++itEdad) {
+            cout << "Nombre: " << *itNombre 
+                 << " | Edad: " << *itEdad << endl;
+        }
+
+        list<string> mayores;
+        list<string> menores;
+
+        itNombre = nombres.begin();
+        itEdad = edades.begin();
+
+        for (; itNombre != nombres.end(); ++itNombre, ++itEdad) {
+            if (*itEdad >= 18)
+                mayores.push_back(*itNombre + " - " + to_string(*itEdad));
+            else
+                menores.push_back(*itNombre + " - " + to_string(*itEdad));
+        }
+
+        // Mostrar solo listas con datos
+        if (!mayores.empty()) {
+            cout << "\n--- Mayores de edad ---\n";
+            for (string persona : mayores)
+                cout << persona << endl;
+        }
+
+        if (!menores.empty()) {
+            cout << "\n--- Menores de edad ---\n";
+            for (string persona : menores)
+                cout << persona << endl;
+        }
+    }
+
+    return 0;
+}
